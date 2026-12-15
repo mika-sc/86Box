@@ -4747,7 +4747,22 @@ pc98_cpu_itf_in(uint16_t port, void *priv)
         return val;
     }
 
-    return 0x40;
+    /* Outside the BX4 family 00F0h reads a byte of machine status, not an IDE
+     * presence byte (webtech.co.jp io_cpu.txt, "マシンステータス読み出し"):
+     * bit 7 a sister-model ID, bit 6 the absence of an internal 55-type SCSI
+     * HDD, bit 5 the absence of an internal 27-type HDD, bit 4 unknown,
+     * bits 3 and 0 whether the previous RAM access went to standard (bit 3)
+     * internal (bit 0) memory, bit 2 the refresh mode, and bit 1 the CPU mode
+     * the last write to this port selected.  A PC-9801DA returns C9h on every
+     * read, across cold boots and after a BIOS reset: bit 7 set, no internal
+     * 55-type HDD, an internal 27-type HDD fitted, 386 mode, fast refresh,
+     * the last access to standard internal RAM.  Only the DA has been
+     * measured, so the other boards keep the value this tree has always
+     * reported outside the BX4 family.  An unclaimed port returns FFh
+     * instead, and software that probes it before using the CPU reset, such
+     * as Gold Cats' T_ON2.COM during AUTOEXEC, then takes the "no interface
+     * fitted" path and jumps to the reset vector. */
+    return (d->model == PC98_MODEL_DA) ? 0xc9 : 0x40;
 }
 
 static void
@@ -4809,8 +4824,11 @@ pc98_install_io(pc98_mb_t *d)
         io_sethandler(0xf0, 1, pc98_cpu_itf_in, NULL, NULL, pc98_cpu_reset_out, NULL, NULL, d);
         if (d->model == PC98_MODEL_BX4)
             io_sethandler(0xf1, 1, NULL, NULL, NULL, pc98_ide_f1_out, NULL, NULL, d);
-    } else
-        io_sethandler(0xf0, 1, NULL, NULL, NULL, pc98_cpu_reset_out, NULL, NULL, d);
+    } else {
+        /* The 286/386 boards decode F0h as well; see pc98_cpu_itf_in() for
+         * the value they report and why the port must not be left unclaimed. */
+        io_sethandler(0xf0, 1, pc98_cpu_itf_in, NULL, NULL, pc98_cpu_reset_out, NULL, NULL, d);
+    }
 
     io_sethandler(0xf2, 1, a20_in, NULL, NULL, a20_out, NULL, NULL, d);
     if (d->model != PC98_MODEL_VX)
