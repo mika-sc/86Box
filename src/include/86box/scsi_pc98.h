@@ -14,6 +14,7 @@
 #ifdef EMU_DEVICE_H
 extern const device_t scsi_pc9801_55_device;
 extern const device_t scsi_iodata_sc98_device;
+extern const device_t scsi_iodata_sc98iii_device;
 #endif
 
 #endif /* EMU_SCSI_PC98_H */

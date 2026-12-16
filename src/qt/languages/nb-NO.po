@@ -6415,3 +6415,105 @@ msgstr ""
 
 msgid "NEC PC-9801-118"
 msgstr ""
+
+msgid "BIOS ROM (64 KiB)"
+msgstr ""
+
+msgid "SC-98III BIOS 1.04"
+msgstr ""
+
+msgid "SC-98III BIOS 1.03"
+msgstr ""
+
+msgid "SC-98III BIOS 1.02"
+msgstr ""
+
+msgid "I-O DATA SC-98III SCSI"
+msgstr ""
+
+msgid "D000H"
+msgstr ""
+
+msgid "D200H"
+msgstr ""
+
+msgid "D400H"
+msgstr ""
+
+msgid "D600H"
+msgstr ""
+
+msgid "D800H"
+msgstr ""
+
+msgid "DA00H"
+msgstr ""
+
+msgid "DC00H"
+msgstr ""
+
+msgid "DE00H"
+msgstr ""
+
+msgid "E800H"
+msgstr ""
+
+msgid "EA00H"
+msgstr ""
+
+msgid "EC00H"
+msgstr ""
+
+msgid "EE00H"
+msgstr ""
+
+msgid "0CC0H"
+msgstr ""
+
+msgid "0CD0H"
+msgstr ""
+
+msgid "0CE0H"
+msgstr ""
+
+msgid "0CF0H"
+msgstr ""
+
+msgid "IRQ 3"
+msgstr ""
+
+msgid "IRQ 5"
+msgstr ""
+
+msgid "IRQ 6"
+msgstr ""
+
+msgid "IRQ 9"
+msgstr ""
+
+msgid "IRQ 12"
+msgstr ""
+
+msgid "ID 0"
+msgstr ""
+
+msgid "ID 1"
+msgstr ""
+
+msgid "ID 2"
+msgstr ""
+
+msgid "ID 3"
+msgstr ""
+
+msgid "ID 4"
+msgstr ""
+
+msgid "ID 5"
+msgstr ""
+
+msgid "ID 6"
+msgstr ""
+
+msgid "ID 7"
+msgstr ""

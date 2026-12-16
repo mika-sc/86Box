@@ -384,3 +384,23 @@ variant selectors, the None ROM address, and board operation without a mapping.
 These check the documented functional subset; they are not a conformance claim
 for every WD33C93B target-mode command, queued concurrent I/O, or nanosecond
 bus timing.
+
+# Experimental I-O DATA SC-98III / SMIT-98C adapter
+
+The `sc98iii_tests` native target compiles `scsi_iodata_sc98iii.c` against the real
+standalone WD33C93B controller implementation and generic SCSI device model.
+Run it from the repository root:
+
+```sh
+cmake -S tests/scsi/sc98iii -B build/sc98iii-tests -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build/sc98iii-tests
+ctest --test-dir build/sc98iii-tests --output-on-failure
+```
+
+The suite reports `SC-98III: 68363 checks, 0 failures` in Debug and Release.
+It covers synthetic controller-driven send/receive through the DWORD SMIT window,
+host register accesses, the three ROM selection paths, and a full 64 KiB queue
+with byte-exact backpressure. It is a functional model, not evidence that the
+unmodified original BIOS PnP bootstrap, a vendor driver, or real SCSI disk boot
+works. See the [SC-98III hardware notes](../doc/hardware/iodata-sc98iii.md) for
+original ROM identities, implemented behavior, and the current boundary.
