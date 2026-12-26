@@ -1913,6 +1913,8 @@ msgstr "640 KB (2DD)"
 
 msgid "Skip BIOS timer checks (CPU upgrades)"
 msgstr "Omet les comprovacions del temporitzador de la BIOS (actualitzacions de CPU)"
+msgid "Front panel CPU clock"
+msgstr ""
 
 msgid "NEC PC-9801-27 SASI interface"
 msgstr "Interfície SASI NEC PC-9801-27"

@@ -1872,6 +1872,8 @@ msgstr "640 KB (2DD)"
 
 msgid "Skip BIOS timer checks (CPU upgrades)"
 msgstr "Preskoči BIOS provjere tajmera (nadogradnje CPU-a)"
+msgid "Front panel CPU clock"
+msgstr ""
 
 msgid "NEC PC-9801-27 SASI interface"
 msgstr "NEC PC-9801-27 SASI sučelje"
